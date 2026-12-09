@@ -113,6 +113,24 @@ Two things fail, and the second matters more:
 
 Where completeness genuinely is not achievable — a partner-gated, tier-gated or unbounded API — the honest answer is a catalogue full of `excluded` entries with sourced reasons, not a quietly smaller claim.
 
+## Build from source
+
+```bash
+git clone https://github.com/N-Graves/mcp-server-core.git
+cd mcp-server-core
+npm ci
+npm run build
+npm test
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run test` | Run the tests |
+| `npm run test:watch` | Run the tests in watch mode |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run prepublishOnly` | Runs automatically before `npm publish` |
+
 ## Testing
 
 ```bash
@@ -121,6 +139,10 @@ node scripts/prove-guards.mjs   # disable each guard, require its test to fail
 ```
 
 The second matters more than the first. A test that passes whether or not the protection is present proves nothing, so `prove-guards.mjs` removes each guard in turn and requires the corresponding test to go red. It refuses to run a probe whose anchor does not match exactly once, and treats a filter that matches no tests as a broken probe rather than a pass — which is a real bug it caught in itself.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
