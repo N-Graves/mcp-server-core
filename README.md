@@ -1,5 +1,7 @@
 # @nasdigitaluk/mcp-server-core
 
+[![CI](https://github.com/N-Graves/mcp-server-core/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/mcp-server-core/actions/workflows/ci.yml)
+
 The shared spine for a family of [Model Context Protocol](https://modelcontextprotocol.io) servers.
 
 It gives you a fetch layer that cannot hang, cannot read an unbounded body and cannot hand a provider's error text back to a model; pluggable authorization that permits everything by default; error sanitisation; one dispatch choke point where validation and authorization actually happen; and machine-checkable API coverage.
